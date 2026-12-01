@@ -743,5 +743,18 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
+  <script>
+function openTawkChat() {
+if (typeof Tawk_API !== 'undefined') {
+Tawk_API.maximize();
+} else {
+setTimeout(function() {
+if (typeof Tawk_API !== 'undefined') {
+Tawk_API.maximize();
+}
+}, 1500);
+}
+}
+</script>
 </body>
 </html>
