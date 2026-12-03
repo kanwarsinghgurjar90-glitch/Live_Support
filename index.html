@@ -62,7 +62,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       padding: 14px 0;
     }
 
@@ -70,7 +70,7 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       font-weight: 800;
       font-size: 21px;
       letter-spacing: -0.03em;
@@ -745,26 +745,29 @@
       .phone-desktop { display: none; }
       .phone-mobile { display: inline; }
       .nav-cta .btn-outline { display: none; }
+      .nav-cta .btn-primary { padding: 9px 13px; font-size: 12.5px; }
       .hero { padding: 48px 0 40px; }
       .cards { grid-template-columns: 1fr; }
       .cta-band { padding: 28px; flex-direction: column; align-items: flex-start; }
       .mobile-actions { display: flex; }
       body { padding-bottom: 76px; }
       .footer-grid { flex-direction: column; }
-      .brand { font-size: 18px; }
-      .brand-logo { width: 34px; height: 34px; }
-      .brand-sub { font-size: 14px; }
+      .brand { font-size: 17px; gap: 8px; }
+      .brand-logo { width: 32px; height: 32px; }
+      .brand-sub { font-size: 13px; }
       .chat-launcher { display: none; }
       .chat-window { right: 12px; bottom: 74px; height: 440px; }
     }
   </style>
+
+  <!-- Microsoft Clarity -->
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "znb6ca4wyl");
-</script>   ye page ko khan dalna hain landing page k
+  </script>
 </head>
 
 <body>
@@ -800,7 +803,7 @@
         <button class="btn btn-outline" type="button" onclick="openCustomChat()">💬 Live Chat</button>
         <a class="btn btn-primary" href="tel:18776715604">
           <span class="phone-desktop">📞 Click to Call: 1-877-671-5604</span>
-          <span class="phone-mobile">📞 Click to Call</span>
+          <span class="phone-mobile">📞 1-877-671-5604</span>
         </a>
       </div>
     </div>
@@ -821,7 +824,7 @@
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="tel:18776715604">
               <span class="phone-desktop">📞 Click to Call: 1-877-671-5604</span>
-              <span class="phone-mobile">📞 Click to Call: 1-877-671-5604</span>
+              <span class="phone-mobile">📞 Call: 1-877-671-5604</span>
             </a>
             <button class="btn btn-dark btn-lg" type="button" onclick="openCustomChat()">💬 Start Live Chat</button>
           </div>
@@ -966,7 +969,7 @@
             <p>Our support specialists are standing by — click to call or start a live chat.</p>
           </div>
           <div class="hero-actions" style="margin:0;">
-            <a class="btn btn-primary btn-lg" href="tel:18776715604">📞 Click to Call: 1-877-671-5604</a>
+            <a class="btn btn-primary btn-lg" href="tel:18776715604">📞 Call: 1-877-671-5604</a>
             <button class="btn btn-outline btn-lg" type="button" onclick="openCustomChat()">💬 Chat Now</button>
           </div>
         </div>
@@ -1015,7 +1018,7 @@
 
   <!-- MOBILE STICKY CTA -->
   <div class="mobile-actions">
-    <a class="btn btn-primary" href="tel:18776715604">📞 Click to Call: 1-877-671-5604</a>
+    <a class="btn btn-primary" href="tel:18776715604">📞 Call: 1-877-671-5604</a>
     <button class="btn btn-dark" type="button" onclick="openCustomChat()">💬 Chat</button>
   </div>
 
@@ -1091,29 +1094,6 @@
       chatBody.scrollTop = chatBody.scrollHeight;
     }
 
-    function getAutoBotReply(count, userText) {
-      const lower = userText.toLowerCase();
-
-      if (count === 1) {
-        if (lower.includes('install') || lower.includes('setup') || lower.includes('download')) {
-          return 'Got it—installation or setup issues can be tricky depending on your OS or existing security software. Are you using Windows, Mac, Android, or iOS?';
-        }
-        if (lower.includes('activat') || lower.includes('key') || lower.includes('code') || lower.includes('sub')) {
-          return 'I see you need help with activation or subscription. Is it asking for a product key or showing an expired/invalid status?';
-        }
-        if (lower.includes('bill') || lower.includes('refund') || lower.includes('renew') || lower.includes('charge')) {
-          return 'Understood—billing and renewal items need quick account verification. Is this about an auto-renewal or a recent charge?';
-        }
-        return 'Got it, I understand what you need help with. Which device are you currently using, and did you see any error message on screen?';
-      }
-
-      if (count === 2) {
-        return 'Thanks for sharing those details. A live specialist can check your setup step-by-step and get this sorted out right away.';
-      }
-
-      return 'For immediate priority assistance and faster resolution, please call our support team directly on 1-877-671-5604.';
-    }
-
     function sendChatMessage(event) {
       event.preventDefault();
       const text = chatInput.value.trim();
@@ -1121,19 +1101,27 @@
 
       appendMessage(text, 'user');
       chatInput.value = '';
-      userMessageCount += 1;
-
-      const shouldPromptCall = userMessageCount >= 3;
-      const replyText = getAutoBotReply(userMessageCount, text);
-      const delay = shouldPromptCall ? 1400 : 1100;
+      userMessageCount++;
 
       chatTyping.classList.add('active');
       chatBody.scrollTop = chatBody.scrollHeight;
 
       setTimeout(() => {
         chatTyping.classList.remove('active');
-        appendMessage(replyText, 'bot', shouldPromptCall);
-      }, delay);
+        if (userMessageCount === 1) {
+          appendMessage(
+            'Thank you for sharing that. A technician can help you resolve this right away. Please call our direct desk for immediate step-by-step assistance:',
+            'bot',
+            true
+          );
+        } else {
+          appendMessage(
+            'Our live specialists are ready to assist you on call right now. Tap below to connect directly:',
+            'bot',
+            true
+          );
+        }
+      }, 900);
     }
   </script>
 </body>
